@@ -1,0 +1,73 @@
+======================================================================
+STEP 5d — FINAL CASE SET
+======================================================================
+POPULATION SOURCE: VicRoads Traffic Lights register (SITE_TYPE = INT)
+    register-confirmed signalised intersections : 1,221
+    OpenStreetMap signalised junctions          : 1,903
+    confirmed by both sources                   : 1,143
+    OSM flags the register does not confirm     : 760
+    The unconfirmed nodes are predominantly pedestrian-operated signals,
+    which OpenStreetMap tags identically to intersection signals.
+
+study-area crashes                 : 28,069
+signalised intersections (3+ arms) : 1,221
+
+1. POPULATION FILTER  (crash file classification)
+    at an intersection (NODE_TYPE=I)        :  12,395
+    signal-controlled (TRAFFIC_CONTROL 1-3) :   6,800
+    BOTH  -> eligible cases                 :   4,753
+
+2. LOCATING CASES  (threshold 50 m)
+    coverage by threshold:
+        10 m    2,882  ( 60.6% of eligible)
+        15 m    3,507  ( 73.8% of eligible)
+        20 m    3,844  ( 80.9% of eligible)
+        25 m    3,967  ( 83.5% of eligible)
+        30 m    4,030  ( 84.8% of eligible)
+        40 m    4,162  ( 87.6% of eligible)
+        50 m    4,223  ( 88.8% of eligible)  <-- selected
+        75 m    4,310  ( 90.7% of eligible)
+       100 m    4,377  ( 92.1% of eligible)
+
+    located   : 4,223
+    unlocated : 530 (11.2%) — logged, not discarded
+    Unlocated cases are signal-controlled intersection crashes with no OSM
+    signalised node within the threshold, most likely signals absent from
+    OpenStreetMap or geocoded to a nearby non-signalised node.
+
+3. MIS-ASSIGNMENT RISK
+    nearest-neighbour spacing between signalised intersections:
+      median    270 m | 10th pct    115 m
+    intersections closer than 100 m to a neighbour: 60 (4.9%)
+    A crash is only ambiguous where two signalised intersections sit closer
+    together than the threshold. That share is the mis-assignment exposure.
+
+4. FINAL CASE SET
+    cases                                  : 4,223
+    distinct intersections with >=1 case   : 1,014
+    share of signalised intersections used : 83.0%
+    cases per intersection: median 3, 90th pct 9, max 26
+
+    by severity:
+      Fatal                29  ( 0.7%)
+      Serious injury    1,422  (33.7%)
+      Other injury      2,772  (65.6%)
+
+    by year:
+      2018     716
+      2019     742
+      2020     111
+      2022     708
+      2023     604
+      2024     713
+      2025     629
+
+    match distance of located cases:
+      50th percentile :   4.1 m
+      90th percentile :  19.1 m
+      99th percentile :  42.5 m
+
+Saved: cases_final.parquet  (4,223 cases)
+Saved: intersections_signalised  (1,221 intersections)
+
+These two files are the input to Step 6 (weather) and Step 7 (controls).

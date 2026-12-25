@@ -1,0 +1,16 @@
+# versions reported in the paper
+pandas==3.0.6
+numpy==2.4.6
+scikit-learn==1.9.1
+statsmodels==0.15.0
+xgboost==3.4.2
+# versions not recorded
+scipy
+pyarrow
+geopandas
+shapely
+pyproj
+osmnx
+networkx
+matplotlib
+inflate64

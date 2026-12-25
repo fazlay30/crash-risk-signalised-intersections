@@ -1,0 +1,61 @@
+======================================================================
+STEP 5c — FINAL MATCHING: SIGNALISED INTERSECTION POPULATION
+======================================================================
+crashes in study area          : 28,069
+signalised intersections (3+ arms): 1,903
+
+GROUND TRUTH
+  A crash counts as a true positive only if the crash file records it
+  as BOTH at an intersection (NODE_TYPE=I) AND signal-controlled
+  (TRAFFIC_CONTROL 1/2/3). Neither field is ever used as a model input.
+  true signal-controlled intersection crashes: 4,753
+
+THRESHOLD SWEEP AGAINST THE CORRECT GROUND TRUTH
+  thresh   matched   precision   recall      F1
+     10 m     4,805      65.1%     65.8%    65.4%
+     15 m     6,140      61.8%     79.9%    69.7%
+     20 m     7,106      58.6%     87.6%    70.2%
+     25 m     7,771      55.6%     91.0%    69.0%
+     30 m     8,290      53.2%     92.8%    67.6%
+     40 m     9,126      49.3%     94.7%    64.8%
+     50 m     9,830      46.1%     95.4%    62.2%
+     75 m    11,524      39.7%     96.3%    56.3%
+    100 m    13,107      35.1%     96.8%    51.5%
+
+======================================================================
+SELECTED THRESHOLD: 20 m
+  matched 7,106 crashes | precision 58.6% | recall 87.6% | F1 70.2%
+======================================================================
+
+FINAL CASE SET
+  crashes matched to a signalised intersection : 7,106
+  distinct intersections carrying >=1 crash    : 1,485
+  of 1,903 signalised intersections     : 78.0%
+
+  crashes per intersection:
+    50th percentile : 3
+    75th percentile : 7
+    90th percentile : 10
+    99th percentile : 20
+    maximum         : 31
+
+  by severity:
+    Fatal                50
+    Serious injury    2,280
+    Other injury      4,776
+
+  by year:
+    2018   1,043
+    2019   1,201
+    2020     211
+    2022   1,213
+    2023   1,156
+    2024   1,212
+    2025   1,070
+
+  beyond threshold, logged not discarded: 20,963 (74.7% of study-area crashes)
+  These are mid-block crashes and crashes at unsignalised intersections,
+  which fall outside the study population by design, not by error.
+
+Figure saved: threshold_selection_signalised.png
+Saved: cases_signalised.parquet and intersections_signalised

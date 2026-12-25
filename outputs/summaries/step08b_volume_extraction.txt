@@ -1,0 +1,46 @@
+======================================================================
+STEP 8b — SCATS VOLUME EXTRACTION
+======================================================================
+study sites to extract: 1,221
+DEFLATE64 support: available
+years to process: [2020]
+
+2020:
+      downloading scats_2020.zip (1.41 GB)
+        0.20 GB (14.2%)
+        0.41 GB (28.8%)
+        0.61 GB (43.1%)
+        0.81 GB (57.7%)
+        1.02 GB (72.3%)
+        connection closed early at 1.10 GB — resuming
+        1.31 GB (92.9%)
+      1.41 GB in 139s
+      archive OK — annual (nested monthly archives), 12 entries
+      extracting ...
+      ...30 days processed
+      ...60 days processed
+      ...90 days processed
+      ...120 days processed
+      ...150 days processed
+      ...180 days processed
+      ...210 days processed
+      ...240 days processed
+      ...270 days processed
+      ...300 days processed
+      ...330 days processed
+      ...360 days processed
+      days processed     : 363
+      source rows read   : 36,420,892
+      rows for our sites : 10,060,309
+      dropped for alarms : 301,008
+      hourly rows saved  : 10,245,696
+      saved scats_hourly_2020.parquet (33 MB)
+
+EXTRACTION COMPLETE
+    scats_hourly_2018.parquet       34 MB
+    scats_hourly_2019.parquet       34 MB
+    scats_hourly_2020.parquet       33 MB
+    scats_hourly_2022.parquet       33 MB
+    scats_hourly_2023.parquet       33 MB
+    scats_hourly_2024.parquet       33 MB
+    scats_hourly_2025.parquet       33 MB

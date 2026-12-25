@@ -1,0 +1,390 @@
+STEP 12 - VOLUME AND FINAL CHECKS
+
+==============================================================================
+0. ANALYSIS TABLE    [0.0 min]
+==============================================================================
+  source rows 21,115   (crash records 4,223, controls 16,892)
+  crash hours holding two crashes: 4; surplus controls removed: 16
+  rows without weather: 4 (1 crash hours); the fill-in rules reproduce step 6 on 240 stored hours: OK
+  filled from Open-Meteo: 4 rows
+  table used below: 21,095 rows = 4,219 crash hours + 16,876 controls, 1,014 intersections
+  volume: present 20,288, negative 2, zero 87
+  previous-hour volume found for 20,292 rows
+
+  Rows by ratio (Table VI)
+      1:1   crash hours 4,219   controls 4,219   rows 8,438   50.0% crash
+      1:2   crash hours 4,219   controls 8,438   rows 12,657   33.3% crash
+      1:3   crash hours 4,219   controls 12,657   rows 16,876   25.0% crash
+      1:4   crash hours 4,219   controls 16,876   rows 21,095   20.0% crash
+
+  Solver check against statsmodels (odds ratios must agree to 3 decimals)
+      largest difference: odds ratio 0.000562, standard error 0.000004  <-- CHECK
+
+==============================================================================
+A. TRAFFIC DATES: WERE ANY COUNTS MISSED?    [0.8 min]
+==============================================================================
+  2018  yyyy-mm-dd       10,167,240 rows, 365 days, 2016-09-25 to 2018-12-31; days inside the study period: 364
+  2019  yyyy-mm-dd       10,105,944 rows, 361 days, 2019-01-01 to 2019-12-31; days inside the study period: 361
+  2020  dd/mm/yyyy           28,272 rows,   1 days, 2020-04-30 to 2020-04-30; days inside the study period: 0
+  2020  yyyy-mm-dd       10,217,424 rows, 362 days, 2020-01-01 to 2020-12-31; days inside the study period: 60
+  2022  dd/mm/yyyy           28,272 rows,   1 days, 2022-05-08 to 2022-05-08; days inside the study period: 1
+  2022  yyyy-mm-dd       10,212,984 rows, 362 days, 2022-01-01 to 2022-12-30; days inside the study period: 362
+  2023  yyyy-mm-dd       10,233,312 rows, 364 days, 2023-01-01 to 2023-12-31; days inside the study period: 364
+  2024  yyyy-mm-dd       10,196,136 rows, 363 days, 2024-01-01 to 2024-12-31; days inside the study period: 363
+  2025  yyyy-mm-dd       10,062,888 rows, 360 days, 2025-01-01 to 2025-12-30; days inside the study period: 360
+  slash dates: largest first number 30, largest second number 5 (day first, as assumed)
+  study days with no counts at any site: 16 (2018-06-13, 2019-05-28, 2019-07-04, 2019-10-05, 2019-12-12, 2022-02-05, 2022-12-31, 2023-07-31, 2024-01-16, 2024-07-28, 2024-09-30, 2025-02-28)
+  check: 20,286 counts already in the table, 0 differ from this reading OK
+  counts filled in: 5 rows (1 crash hours); previous hour 5
+  volume now present for 96.2% of rows (crash hours 95.2%, controls 96.4%)
+
+==============================================================================
+B. HOURS WITH A COUNT OF ZERO    [1.4 min]
+==============================================================================
+  zero in the crash or control hour: 87 rows, 17 crash hours, 50 intersections
+       by period: Off-peak 41  Peak 24  Night 22
+       by year:   2018 15  2019 23  2020 2  2022 18  2023 14  2024 9  2025 6
+       usual count for that hour (lowest, quartiles, highest): [14.0, 200.0, 1095.0, 2216.0, 6407.0]
+  treated as missing because the usual count is 20 or more: 86 rows (17 crash hours); previous hour: 90 of 90
+
+  zeros kept (step 11)                peak 1.320 (1.220-1.427)  night 0.488 (0.425-0.560)  wet 1.168 (1.058-1.288)  log_volume 1.269 (1.192-1.350)
+  faulty zeros missing (used below)   peak 1.302 (1.204-1.409)  night 0.564 (0.489-0.651)  wet 1.170 (1.061-1.291)  log_volume 1.401 (1.305-1.503)
+  every zero missing                  peak 1.302 (1.204-1.409)  night 0.564 (0.489-0.651)  wet 1.170 (1.061-1.291)  log_volume 1.400 (1.305-1.503)
+
+==============================================================================
+C. WHAT EACH FEATURE SET ADDS (XGBoost, 2024-2025)    [1.4 min]
+==============================================================================
+  test rows 6,838, crash hours 1,340
+  T             all hours 0.647 (0.631-0.663)   Peak 0.571 (0.545-0.598)   Off-peak 0.539 (0.514-0.564)   Night 0.654 (0.608-0.701)   same clock hour 0.549 (0.532-0.568)
+  TV            all hours 0.649 (0.633-0.665)   Peak 0.569 (0.542-0.597)   Off-peak 0.547 (0.522-0.571)   Night 0.709 (0.665-0.751)   same clock hour 0.563 (0.546-0.580)
+  TW            all hours 0.643 (0.627-0.659)   Peak 0.551 (0.523-0.578)   Off-peak 0.543 (0.517-0.570)   Night 0.649 (0.607-0.692)   same clock hour 0.542 (0.525-0.560)
+  TWV           all hours 0.646 (0.630-0.663)   Peak 0.555 (0.527-0.582)   Off-peak 0.549 (0.526-0.574)   Night 0.715 (0.676-0.752)   same clock hour 0.567 (0.550-0.583)
+  TV   minus T   all hours +0.002 (-0.005 to +0.010)   Peak -0.002 (-0.024 to +0.018)   Off-peak +0.008 (-0.011 to +0.028)   Night +0.055 (+0.021 to +0.088)   same clock hour +0.015 (-0.003 to +0.033)
+  TW   minus T   all hours -0.004 (-0.012 to +0.003)   Peak -0.020 (-0.040 to -0.000)   Off-peak +0.004 (-0.016 to +0.026)   Night -0.006 (-0.029 to +0.020)   same clock hour -0.007 (-0.024 to +0.011)
+  TWV  minus TV  all hours -0.003 (-0.010 to +0.005)   Peak -0.014 (-0.031 to +0.004)   Off-peak +0.002 (-0.017 to +0.022)   Night +0.006 (-0.010 to +0.022)   same clock hour +0.003 (-0.012 to +0.019)
+  TWV  minus T   all hours -0.001 (-0.009 to +0.008)   Peak -0.016 (-0.038 to +0.005)   Off-peak +0.010 (-0.012 to +0.035)   Night +0.061 (+0.026 to +0.099)   same clock hour +0.018 (-0.001 to +0.039)
+
+==============================================================================
+D. THE SAME, USING ONLY ROWS WITH A TRAFFIC COUNT    [1.5 min]
+==============================================================================
+  Counts are missing more often in crash hours, and a model can learn from the gap itself.
+  Here models are trained and tested without those rows, so only real counts can help.
+  test rows 6,524, crash hours 1,258
+  T             all hours 0.648 (0.632-0.664)   Peak 0.566 (0.538-0.592)   Off-peak 0.541 (0.515-0.566)   Night 0.666 (0.618-0.714)   same clock hour 0.552 (0.533-0.569)
+  TV            all hours 0.653 (0.636-0.669)   Peak 0.564 (0.535-0.592)   Off-peak 0.555 (0.530-0.580)   Night 0.716 (0.674-0.756)   same clock hour 0.561 (0.544-0.579)
+  TW            all hours 0.643 (0.626-0.660)   Peak 0.544 (0.516-0.573)   Off-peak 0.545 (0.517-0.572)   Night 0.662 (0.621-0.707)   same clock hour 0.542 (0.523-0.560)
+  TWV           all hours 0.649 (0.632-0.666)   Peak 0.557 (0.528-0.587)   Off-peak 0.548 (0.521-0.575)   Night 0.725 (0.687-0.762)   same clock hour 0.564 (0.545-0.584)
+  TV   minus T   all hours +0.005 (-0.003 to +0.012)   Peak -0.002 (-0.019 to +0.014)   Off-peak +0.014 (-0.007 to +0.036)   Night +0.050 (+0.016 to +0.082)   same clock hour +0.009 (-0.007 to +0.026)
+  TW   minus T   all hours -0.005 (-0.013 to +0.003)   Peak -0.023 (-0.041 to -0.003)   Off-peak +0.004 (-0.021 to +0.028)   Night -0.004 (-0.028 to +0.021)   same clock hour -0.010 (-0.028 to +0.008)
+  TWV  minus TV  all hours -0.004 (-0.012 to +0.004)   Peak -0.007 (-0.027 to +0.012)   Off-peak -0.007 (-0.032 to +0.017)   Night +0.009 (-0.007 to +0.026)   same clock hour +0.002 (-0.013 to +0.019)
+  TWV  minus T   all hours +0.001 (-0.009 to +0.011)   Peak -0.010 (-0.033 to +0.012)   Off-peak +0.006 (-0.022 to +0.034)   Night +0.059 (+0.026 to +0.092)   same clock hour +0.012 (-0.009 to +0.032)
+
+==============================================================================
+E. LEAVING OUT OCTOBER TO DECEMBER 2025 (CRASH RECORDS INCOMPLETE)    [1.6 min]
+==============================================================================
+  crash hours per quarter of 2024 and 2025: 2024Q1 173  2024Q2 196  2024Q3 166  2024Q4 177  2025Q1 222  2025Q2 170  2025Q3 150  2025Q4 86
+  rows left out: 814 (86 crash hours)
+  A1  peak 1.363 (1.262-1.471)  night 0.340 (0.307-0.377)  wet 1.161 (1.053-1.280)
+  A2  peak 1.308 (1.207-1.416)  night 0.557 (0.482-0.644)  wet 1.170 (1.058-1.293)  log_volume 1.405 (1.308-1.509)
+  AUC XGBoost T 0.649 (0.633-0.665)   XGBoost TV 0.652 (0.635-0.669)   XGBoost TWV 0.651 (0.634-0.668)   LogReg T 0.614 (0.598-0.632)
+
+==============================================================================
+F. LIGHT CONDITION IN FULL    [1.6 min]
+==============================================================================
+  recorded (rows) by derived (columns)
+     light_condition_derived   Day  Dusk/Dawn  Twilight  Night
+     rec                                                      
+     Day                      2465         66        50     20
+     Dusk/dawn                 173         36        60     51
+     Dark                       99        109       155    821
+  dusk/dawn = civil twilight only (sun 0 to -6 degrees), lower sun counted as dark: agreement 84.7%, kappa 0.689
+  daylight or not: agreement 90.1%, kappa 0.782
+
+##############################################################################
+  STEP 11 SECTIONS REPEATED WITH THE CORRECTED TRAFFIC COUNTS
+##############################################################################
+
+==============================================================================
+1. CASE-CONTROL CONTRAST (Fig. 3) AND VOLUME    [1.6 min]
+==============================================================================
+  time_regime             Night       12.99%  32.85%   ratio 0.395
+  time_regime             Off-peak    49.61%  43.08%   ratio 1.152
+  time_regime             Peak        37.40%  24.08%   ratio 1.554
+  light_condition_derived Day         66.77%  51.00%   ratio 1.309
+  light_condition_derived Dusk/Dawn    5.14%   3.99%   ratio 1.288
+  light_condition_derived Night       21.66%  40.44%   ratio 0.536
+  light_condition_derived Twilight     6.42%   4.57%   ratio 1.406
+  road_surface_derived    Damp         3.41%   3.24%   ratio 1.055
+  road_surface_derived    Dry         84.33%  86.42%   ratio 0.976
+  road_surface_derived    Wet         12.25%  10.35%   ratio 1.184
+  heavy_rain              False       99.10%  99.28%   ratio 0.998
+  heavy_rain              True         0.90%   0.72%   ratio 1.256
+  Volume mean 2129 / 1763 (ratio 1.21), median 1812 / 1432
+
+==============================================================================
+2. WET SURFACE BY VOLUME QUINTILE (Fig. 4)    [1.6 min]
+==============================================================================
+  Q1  volume     0-  492   cases   289  controls  3,752   OR 1.073 (0.752-1.530)   interval includes 1: yes
+  Q2  volume   493- 1178   cases   792  controls  3,259   OR 1.227 (0.991-1.519)   interval includes 1: yes
+  Q3  volume  1179- 1889   cases 1,025  controls  3,008   OR 1.159 (0.952-1.410)   interval includes 1: yes
+  Q4  volume  1890- 2906   cases   966  controls  3,075   OR 1.067 (0.876-1.301)   interval includes 1: yes
+  Q5  volume  2907-11295   cases   927  controls  3,112   OR 1.235 (1.006-1.517)   interval includes 1: NO
+  Unadjusted OR 1.188 (1.079-1.308)
+  Mantel-Haenszel OR 1.159 (1.051-1.277), p = 0.0033
+
+==============================================================================
+3. CONDITIONAL LOGISTIC REGRESSION (Table VII)    [1.6 min]
+==============================================================================
+  A1 all rows: 21,095 rows, 4,219 crash hours, 1,014 intersections
+      peak             1.353 (1.254-1.459)  p = 5.2e-15
+      night            0.345 (0.312-0.381)  p = 5.8e-96
+      wet              1.161 (1.055-1.278)  p = 0.0023
+  A2 with same-hour volume: 20,205 rows, 3,999 crash hours, 987 intersections
+      peak             1.302 (1.204-1.409)  p = 5.2e-11
+      night            0.564 (0.489-0.651)  p = 5e-15
+      wet              1.170 (1.061-1.291)  p = 0.0017
+      log_volume       1.401 (1.305-1.503)  p = 7.2e-21   per doubling 1.263
+  A3 with previous-hour volume: 20,207 rows, 4,000 crash hours, 987 intersections
+      peak             1.313 (1.214-1.420)  p = 1.1e-11
+      night            0.587 (0.516-0.667)  p = 4.7e-16
+      wet              1.168 (1.058-1.289)  p = 0.002
+      log_volume_prev  1.508 (1.416-1.606)  p = 2.9e-37   per doubling 1.329
+  A4 smooth hour, month and weekend in place of peak and night: 20,205 rows, 3,999 crash hours, 987 intersections
+      wet              1.173 (1.062-1.294)  p = 0.0016
+      log_volume       1.340 (1.237-1.453)  p = 1.1e-12   per doubling 1.225
+      weekend          0.920 (0.848-0.998)  p = 0.045
+      h1s              0.791 (0.743-0.842)  p = 2e-13
+      h1c              0.682 (0.621-0.749)  p = 1.4e-15
+      h2s              0.832 (0.783-0.883)  p = 1.7e-09
+      h2c              0.770 (0.728-0.814)  p = 3.7e-20
+      m_sin            1.041 (0.990-1.094)  p = 0.12
+      m_cos            0.976 (0.928-1.026)  p = 0.35
+
+  Do shared days (and so shared weather) or intersections widen the intervals? (200 resamples)
+      A1 resampling day              ( 2,251)  peak 1.292-1.490  night 0.296-0.367  wet 1.048-1.301
+      A1 resampling intersection_id  ( 1,014)  peak 1.265-1.479  night 0.303-0.382  wet 1.043-1.280
+      A2 resampling day              ( 2,231)  peak 1.212-1.439  night 0.471-0.660  wet 1.072-1.301  log_volume 1.331-1.551
+      A2 resampling intersection_id  (   987)  peak 1.192-1.403  night 0.448-0.675  wet 1.041-1.288  log_volume 1.276-1.527
+
+==============================================================================
+4. STAGE 1 MODELS, 2024-2025 TEST YEARS (Table VIII)    [5.8 min]
+==============================================================================
+  train 2018-2022  rows 10,855   crash hours 2,277   intersections 1,009
+  validate 2023    rows  3,402   crash hours   602   intersections 865
+  test 2024-2025   rows  6,838   crash hours 1,340   intersections 974
+  Intervals: whole intersections resampled, 1000 times. AP = average precision (precision-recall AUC);
+  a model with no skill would score AUC 0.500 and AP 0.196 on this test set.
+  T time, V same-hour volume, W weather and derived conditions, prev = previous-hour volume
+      LogReg   T        AUC 0.612 (0.596-0.628)   AP 0.245 (0.230-0.263)   validation AUC 0.613
+      XGBoost  T        AUC 0.647 (0.631-0.663)   AP 0.286 (0.267-0.307)   validation AUC 0.652   trees 150
+      LogReg   TV       AUC 0.611 (0.595-0.627)   AP 0.238 (0.224-0.254)   validation AUC 0.620
+      XGBoost  TV       AUC 0.649 (0.633-0.665)   AP 0.287 (0.269-0.307)   validation AUC 0.657   trees 17
+      LogReg   TW       AUC 0.617 (0.600-0.634)   AP 0.252 (0.236-0.271)   validation AUC 0.616
+      XGBoost  TW       AUC 0.643 (0.627-0.659)   AP 0.279 (0.260-0.302)   validation AUC 0.653   trees 49
+      LogReg   TWV      AUC 0.617 (0.600-0.633)   AP 0.246 (0.231-0.263)   validation AUC 0.624
+      XGBoost  TWV      AUC 0.646 (0.630-0.663)   AP 0.282 (0.263-0.304)   validation AUC 0.654   trees 43
+      LogReg   TVprev   AUC 0.614 (0.598-0.630)   AP 0.240 (0.226-0.255)   validation AUC 0.620
+      XGBoost  TVprev   AUC 0.649 (0.633-0.664)   AP 0.283 (0.265-0.304)   validation AUC 0.652   trees 32
+      LogReg   TWVprev  AUC 0.620 (0.604-0.636)   AP 0.248 (0.233-0.265)   validation AUC 0.627
+      XGBoost  TWVprev  AUC 0.644 (0.627-0.660)   AP 0.282 (0.262-0.304)   validation AUC 0.655   trees 28
+
+  Differences in test AUC (first minus second)
+      XGBoost|TV       minus XGBoost|T      +0.002 (-0.005 to +0.010)
+      XGBoost|TW       minus XGBoost|T      -0.004 (-0.012 to +0.003)
+      XGBoost|TWV      minus XGBoost|T      -0.001 (-0.009 to +0.008)
+      XGBoost|TWV      minus XGBoost|TV     -0.003 (-0.010 to +0.005)
+      XGBoost|TWV      minus XGBoost|TW     +0.004 (-0.002 to +0.009)
+      XGBoost|TVprev   minus XGBoost|T      +0.002 (-0.005 to +0.009)
+      XGBoost|TVprev   minus XGBoost|TV     -0.000 (-0.006 to +0.006)
+      XGBoost|TWVprev  minus XGBoost|TWV    -0.002 (-0.008 to +0.003)
+      LogReg|TV        minus LogReg|T       -0.001 (-0.006 to +0.004)
+      XGBoost|T        minus LogReg|T       +0.035 (+0.022 to +0.048)
+      XGBoost|TWV      minus LogReg|TWV     +0.030 (+0.018 to +0.043)
+  Every weather value is known by the start of the hour, so TWVprev uses only information from
+  before the hour (although reanalysis or archived model data is published later).
+
+==============================================================================
+5. AUC WITHIN TIME PERIODS: IS IT MORE THAN WHEN TRAFFIC IS PRESENT?    [5.9 min]
+==============================================================================
+      LogReg|T      Peak 0.507 (0.478-0.535)   Off-peak 0.526 (0.501-0.552)   Night 0.619 (0.574-0.667)   same clock hour 0.504 (0.487-0.521)
+      XGBoost|T     Peak 0.571 (0.545-0.598)   Off-peak 0.539 (0.514-0.564)   Night 0.654 (0.608-0.701)   same clock hour 0.549 (0.532-0.568)
+      XGBoost|TV    Peak 0.569 (0.542-0.597)   Off-peak 0.547 (0.522-0.571)   Night 0.709 (0.665-0.751)   same clock hour 0.563 (0.546-0.580)
+      XGBoost|TW    Peak 0.551 (0.523-0.578)   Off-peak 0.543 (0.517-0.570)   Night 0.649 (0.607-0.692)   same clock hour 0.542 (0.525-0.560)
+      XGBoost|TWV   Peak 0.555 (0.527-0.582)   Off-peak 0.549 (0.526-0.574)   Night 0.715 (0.676-0.752)   same clock hour 0.567 (0.550-0.583)
+      Peak: 1,882 test rows, 512 crash hours
+      Off-peak: 3,012 test rows, 665 crash hours
+      Night: 1,944 test rows, 163 crash hours
+      Volume alone as the score: AUC 0.598 (rows with volume)
+
+==============================================================================
+6. PERFORMANCE AT CUT-OFFS CHOSEN ON 2023    [6.0 min]
+==============================================================================
+  'youden' = best sensitivity plus specificity on 2023; 'top x%' = the score that flags x% of 2023 rows.
+  Precision depends on the 1:4 sample. Lift = sensitivity / share flagged.
+  Real frequency of a crash hour at these intersections: about 1 in 12,984 intersection-hours.
+      LogReg|T      youden   flags  71.7%   sensitivity/recall 0.876 (0.858-0.894)   specificity 0.322   precision 0.240 (0.228-0.251)   F1 0.376   lift 1.29
+      LogReg|T      top 5%   flags   4.4%   sensitivity/recall 0.062 (0.049-0.075)   specificity 0.960   precision 0.274 (0.224-0.326)   F1 0.101   lift 1.55
+      LogReg|T      top 10%  flags   9.7%   sensitivity/recall 0.122 (0.103-0.141)   specificity 0.909   precision 0.245 (0.212-0.282)   F1 0.163   lift 1.33
+      LogReg|T      top 20%  flags  19.7%   sensitivity/recall 0.246 (0.221-0.271)   specificity 0.815   precision 0.245 (0.222-0.268)   F1 0.246   lift 1.33
+      XGBoost|T     youden   flags  54.9%   sensitivity/recall 0.713 (0.690-0.737)   specificity 0.491   precision 0.255 (0.240-0.268)   F1 0.375   lift 1.40
+      XGBoost|T     top 5%   flags   5.8%   sensitivity/recall 0.102 (0.087-0.119)   specificity 0.952   precision 0.343 (0.295-0.389)   F1 0.157   lift 2.14
+      XGBoost|T     top 10%  flags  10.8%   sensitivity/recall 0.172 (0.153-0.192)   specificity 0.908   precision 0.312 (0.281-0.345)   F1 0.221   lift 1.86
+      XGBoost|T     top 20%  flags  20.3%   sensitivity/recall 0.302 (0.280-0.327)   specificity 0.821   precision 0.292 (0.270-0.314)   F1 0.297   lift 1.69
+      XGBoost|TV    youden   flags  62.6%   sensitivity/recall 0.793 (0.769-0.815)   specificity 0.414   precision 0.248 (0.235-0.261)   F1 0.378   lift 1.35
+      XGBoost|TV    top 5%   flags   5.8%   sensitivity/recall 0.108 (0.091-0.128)   specificity 0.954   precision 0.363 (0.318-0.410)   F1 0.167   lift 2.34
+      XGBoost|TV    top 10%  flags  10.8%   sensitivity/recall 0.181 (0.159-0.202)   specificity 0.910   precision 0.327 (0.295-0.361)   F1 0.233   lift 2.00
+      XGBoost|TV    top 20%  flags  20.6%   sensitivity/recall 0.308 (0.283-0.334)   specificity 0.819   precision 0.293 (0.271-0.316)   F1 0.301   lift 1.70
+      XGBoost|TWV   youden   flags  72.8%   sensitivity/recall 0.893 (0.875-0.910)   specificity 0.312   precision 0.240 (0.229-0.252)   F1 0.379   lift 1.30
+      XGBoost|TWV   top 5%   flags   6.2%   sensitivity/recall 0.115 (0.098-0.133)   specificity 0.950   precision 0.361 (0.316-0.404)   F1 0.174   lift 2.31
+      XGBoost|TWV   top 10%  flags  11.4%   sensitivity/recall 0.181 (0.159-0.203)   specificity 0.902   precision 0.309 (0.278-0.342)   F1 0.228   lift 1.84
+      XGBoost|TWV   top 20%  flags  21.7%   sensitivity/recall 0.313 (0.287-0.340)   specificity 0.806   precision 0.283 (0.262-0.305)   F1 0.297   lift 1.62
+
+==============================================================================
+7. SHAP ON THE EVALUATED MODEL (Fig. 5)    [6.0 min]
+==============================================================================
+  XGBoost TWV, 43 trees; values add up to the model's own scores: OK
+      Solar elevation           0.1858
+      Traffic volume            0.1321
+      Hour of day               0.1320
+      Wind                      0.0234
+      Month                     0.0220
+      Day of week, weekend      0.0182
+      Precipitation and lags    0.0173
+      Humidity                  0.0108
+      Temperature               0.0094
+      Cloud cover               0.0069
+      Atmospheric condition     0.0043
+      Light condition           0.0021
+      Road surface              0.0012
+
+==============================================================================
+8. MATCHING RATIO 1:1 TO 1:4    [6.0 min]
+==============================================================================
+  Models are trained and stopped at each ratio but always tested on the same 1:4 test rows.
+  1:1  A1  peak 1.336 (1.207-1.480)  night 0.318 (0.282-0.358)  wet 1.174 (1.035-1.332)
+       A2  peak 1.279 (1.150-1.421)  night 0.512 (0.434-0.604)  wet 1.208 (1.060-1.376)  log_volume 1.417 (1.305-1.539)
+       AUC XGBoost T 0.645 (0.629-0.661)   XGBoost TV 0.650 (0.634-0.667)   XGBoost TWV 0.644 (0.627-0.660)   LogReg T 0.615 (0.599-0.632)
+       SHAP top five: Hour of day, Solar elevation, Traffic volume, Wind, Month
+  1:2  A1  peak 1.371 (1.259-1.493)  night 0.331 (0.298-0.369)  wet 1.164 (1.046-1.295)
+       A2  peak 1.308 (1.197-1.429)  night 0.537 (0.461-0.625)  wet 1.182 (1.059-1.319)  log_volume 1.403 (1.301-1.513)
+       AUC XGBoost T 0.645 (0.628-0.661)   XGBoost TV 0.650 (0.634-0.667)   XGBoost TWV 0.644 (0.627-0.660)   LogReg T 0.614 (0.597-0.630)
+       SHAP top five: Solar elevation, Traffic volume, Hour of day, Wind, Month
+  1:3  A1  peak 1.357 (1.254-1.469)  night 0.342 (0.308-0.379)  wet 1.175 (1.064-1.298)
+       A2  peak 1.301 (1.199-1.413)  night 0.564 (0.488-0.653)  wet 1.194 (1.078-1.323)  log_volume 1.415 (1.316-1.521)
+       AUC XGBoost T 0.647 (0.630-0.663)   XGBoost TV 0.645 (0.629-0.662)   XGBoost TWV 0.649 (0.632-0.665)   LogReg T 0.613 (0.597-0.629)
+       SHAP top five: Hour of day, Solar elevation, Traffic volume, Wind, Day of week, weekend
+  1:4  A1  peak 1.353 (1.254-1.459)  night 0.345 (0.312-0.381)  wet 1.161 (1.055-1.278)
+       A2  peak 1.302 (1.204-1.409)  night 0.564 (0.489-0.651)  wet 1.170 (1.061-1.291)  log_volume 1.401 (1.305-1.503)
+       AUC XGBoost T 0.647 (0.631-0.663)   XGBoost TV 0.649 (0.633-0.665)   XGBoost TWV 0.646 (0.630-0.663)   LogReg T 0.612 (0.596-0.628)
+       SHAP top five: Solar elevation, Traffic volume, Hour of day, Wind, Month
+
+==============================================================================
+9. YEAR-BY-YEAR TESTS, TRAINING ONLY ON EARLIER YEARS    [6.2 min]
+==============================================================================
+  test 2022 (708 crash hours; trained 2018-2018, stopped on 2019-2020)
+       XGBoost T 0.627 (0.605-0.650)   XGBoost TV 0.632 (0.610-0.653)   XGBoost TWV 0.629 (0.605-0.650)   LogReg T 0.604 (0.584-0.625)
+  test 2023 (602 crash hours; trained 2018-2020, stopped on 2022)
+       XGBoost T 0.636 (0.613-0.657)   XGBoost TV 0.642 (0.622-0.662)   XGBoost TWV 0.639 (0.616-0.659)   LogReg T 0.609 (0.585-0.629)
+  test 2024 (712 crash hours; trained 2018-2022, stopped on 2023)
+       XGBoost T 0.648 (0.625-0.671)   XGBoost TV 0.652 (0.630-0.674)   XGBoost TWV 0.657 (0.632-0.679)   LogReg T 0.625 (0.602-0.645)
+  test 2025 (628 crash hours; trained 2018-2023, stopped on 2024)
+       XGBoost T 0.650 (0.628-0.672)   XGBoost TV 0.658 (0.637-0.681)   XGBoost TWV 0.647 (0.623-0.669)   LogReg T 0.600 (0.574-0.623)
+
+==============================================================================
+10. INTERSECTIONS CHOSEN WITHOUT USING THE TEST YEARS    [6.2 min]
+==============================================================================
+  intersections with a crash hour in 2018-2022: 857 of 1,014
+  trained and tested only on those: 6,304 test rows, 1,158 crash hours
+       XGBoost T 0.647 (0.630-0.663)   XGBoost TV 0.649 (0.633-0.666)   XGBoost TWV 0.637 (0.621-0.653)   LogReg T 0.607 (0.590-0.623)
+  same models on the remaining intersections: 534 test rows, 182 crash hours
+       XGBoost T 0.662 (0.615-0.709)   XGBoost TV 0.672 (0.631-0.715)   XGBoost TWV 0.664 (0.618-0.708)   LogReg T 0.653 (0.605-0.696)
+
+==============================================================================
+11. INTERSECTIONS AND AREAS THE MODEL HAS NEVER SEEN    [6.3 min]
+==============================================================================
+  five random groups of intersections: AUC on held-out group, mean (lowest to highest)
+       XGBoost T 0.648 (0.632-0.674)   XGBoost TV 0.650 (0.631-0.672)   XGBoost TWV 0.639 (0.616-0.657)   LogReg T 0.613 (0.600-0.625)
+  five separate areas (weather cells): AUC on held-out group, mean (lowest to highest)
+       XGBoost T 0.639 (0.601-0.669)   XGBoost TV 0.645 (0.618-0.673)   XGBoost TWV 0.644 (0.607-0.678)   LogReg T 0.611 (0.586-0.642)
+
+==============================================================================
+12. OTHER MODELS, TUNED ON 2023    [6.4 min]
+==============================================================================
+      T    LogReg          test AUC 0.612 (0.596-0.628)   AP 0.246 (0.231-0.263)   2023 AUC 0.613   best of 4: {'C_': 0.01}
+      T    Random forest   test AUC 0.649 (0.633-0.666)   AP 0.288 (0.269-0.309)   2023 AUC 0.651   best of 16: {'max_depth': 6, 'min_samples_leaf': 30, 'max_features': 'sqrt'}
+      T    Neural network  test AUC 0.647 (0.631-0.664)   AP 0.286 (0.267-0.307)   2023 AUC 0.643   best of 9: {'hidden_layer_sizes': (32, 16), 'alpha': 0.1}
+      T    XGBoost         test AUC 0.646 (0.630-0.663)   AP 0.287 (0.268-0.309)   2023 AUC 0.652   best of 16: {'max_depth': 6, 'min_child_weight': 30, 'reg_lambda': 10}
+      TV   LogReg          test AUC 0.611 (0.595-0.627)   AP 0.237 (0.224-0.253)   2023 AUC 0.620   best of 4: {'C_': 0.01}
+      TV   Random forest   test AUC 0.653 (0.637-0.668)   AP 0.289 (0.271-0.310)   2023 AUC 0.658   best of 16: {'max_depth': 6, 'min_samples_leaf': 30, 'max_features': 'sqrt'}
+      TV   Neural network  test AUC 0.641 (0.626-0.658)   AP 0.278 (0.260-0.299)   2023 AUC 0.654   best of 9: {'hidden_layer_sizes': (32, 16), 'alpha': 0.001}
+      TV   XGBoost         test AUC 0.651 (0.635-0.666)   AP 0.289 (0.270-0.310)   2023 AUC 0.659   best of 16: {'max_depth': 4, 'min_child_weight': 5, 'reg_lambda': 10}
+      TWV  LogReg          test AUC 0.617 (0.600-0.632)   AP 0.245 (0.230-0.262)   2023 AUC 0.624   best of 4: {'C_': 0.01}
+      TWV  Random forest   test AUC 0.647 (0.631-0.664)   AP 0.288 (0.268-0.310)   2023 AUC 0.653   best of 16: {'max_depth': 16, 'min_samples_leaf': 30, 'max_features': 'sqrt'}
+      TWV  Neural network  test AUC 0.637 (0.620-0.653)   AP 0.276 (0.258-0.298)   2023 AUC 0.644   best of 9: {'hidden_layer_sizes': (32, 16), 'alpha': 1.0}
+      TWV  XGBoost         test AUC 0.642 (0.626-0.660)   AP 0.286 (0.267-0.309)   2023 AUC 0.662   best of 16: {'max_depth': 6, 'min_child_weight': 5, 'reg_lambda': 10}
+
+==============================================================================
+14. THE CRASHES THAT COULD NOT BE MATCHED    [8.0 min]
+==============================================================================
+  matched 4,223   unmatched 530
+  year: p = 0.37, Cramer's V 0.037
+       share unmatched: 2018 9.6% of 792; 2019 10.5% of 829; 2020 9.0% of 122; 2022 10.5% of 791; 2023 12.7% of 692; 2024 12.4% of 814; 2025 11.8% of 713
+  severity: p = 0.45, Cramer's V 0.018
+       share unmatched: Fatal 6.5% of 31; Other injury 11.5% of 3,132; Serious injury 10.6% of 1,590
+  speed zone: p = 1.2e-06, Cramer's V 0.080
+       share unmatched: 50 or less 7.3% of 1,213; 60 12.1% of 2,585; 70 or more 12.0% of 617; Unknown 16.3% of 338
+  part of study area: p = 1.7e-17, Cramer's V 0.136
+       share unmatched: North Centre 6.9% of 1,743; North East 16.6% of 525; North West 18.5% of 634; South Centre 11.2% of 877; South East 10.1% of 850; South West 17.7% of 124
+  council area: p = 2.2e-29, Cramer's V 0.196
+       share unmatched: NILLUMBIK 100.0% of 1; MANNINGHAM 28.8% of 156; MOONEE VALLEY 21.6% of 167; HOBSONS BAY 20.7% of 87; MARIBYRNONG 19.6% of 265; BAYSIDE 19.2% of 78; BRIMBANK 18.1% of 193; BANYULE 14.6% of 130
+
+==============================================================================
+15. STRICTER MATCHING DISTANCES    [8.0 min]
+==============================================================================
+  within 10 m: 2,880 crash hours, 14,400 rows
+       A1  peak 1.373 (1.254-1.504)  night 0.339 (0.300-0.383)  wet 1.144 (1.019-1.285)
+       A2  peak 1.324 (1.205-1.456)  night 0.560 (0.470-0.667)  wet 1.152 (1.023-1.298)  log_volume 1.404 (1.289-1.529)
+       AUC XGBoost T 0.656 (0.637-0.675)   XGBoost TWV 0.658 (0.639-0.677)
+  within 20 m: 3,840 crash hours, 19,200 rows
+       A1  peak 1.360 (1.257-1.472)  night 0.338 (0.303-0.375)  wet 1.153 (1.043-1.275)
+       A2  peak 1.305 (1.201-1.417)  night 0.557 (0.479-0.648)  wet 1.156 (1.043-1.282)  log_volume 1.410 (1.310-1.518)
+       AUC XGBoost T 0.655 (0.638-0.672)   XGBoost TWV 0.651 (0.635-0.667)
+  within 30 m: 4,026 crash hours, 20,130 rows
+       A1  peak 1.351 (1.250-1.459)  night 0.338 (0.305-0.375)  wet 1.161 (1.052-1.280)
+       A2  peak 1.302 (1.201-1.411)  night 0.549 (0.474-0.637)  wet 1.166 (1.055-1.290)  log_volume 1.393 (1.297-1.497)
+       AUC XGBoost T 0.653 (0.636-0.670)   XGBoost TWV 0.644 (0.627-0.660)
+  within 50 m: 4,219 crash hours, 21,095 rows
+       A1  peak 1.353 (1.254-1.459)  night 0.345 (0.312-0.381)  wet 1.161 (1.055-1.278)
+       A2  peak 1.302 (1.204-1.409)  night 0.564 (0.489-0.651)  wet 1.170 (1.061-1.291)  log_volume 1.401 (1.305-1.503)
+       AUC XGBoost T 0.647 (0.631-0.663)   XGBoost TWV 0.646 (0.630-0.663)
+
+==============================================================================
+16. TRAFFIC COUNTS: COVERAGE AND MISSING HOURS    [8.2 min]
+==============================================================================
+  2018   volume present: crash hours  94.4%  controls  96.5%   working detectors, median 23
+  2019   volume present: crash hours  95.4%  controls  95.4%   working detectors, median 24
+  2020   volume present: crash hours  95.5%  controls  96.1%   working detectors, median 24
+  2022   volume present: crash hours  95.3%  controls  96.5%   working detectors, median 24
+  2023   volume present: crash hours  95.7%  controls  96.3%   working detectors, median 24
+  2024   volume present: crash hours  94.0%  controls  96.6%   working detectors, median 24
+  2025   volume present: crash hours  93.8%  controls  95.0%   working detectors, median 24
+  Is volume missing more often in crash hours?: 21,095 rows, 4,219 crash hours, 1,014 intersections
+      missing          1.620 (1.320-1.989)  p = 4e-06
+      peak             1.349 (1.251-1.456)  p = 8.9e-15
+      night            0.343 (0.311-0.380)  p = 1.5e-96
+  A1 on the rows that have volume: 20,205 rows, 3,999 crash hours, 987 intersections
+      peak             1.380 (1.277-1.491)  p = 5e-16
+      night            0.342 (0.309-0.380)  p = 2.5e-91
+      wet              1.173 (1.063-1.294)  p = 0.0015
+  A2 with missing volume filled by the site's usual volume for that hour of the week: 20,380 rows, 4,042 crash hours, 988 intersections
+      peak             1.304 (1.206-1.410)  p = 3.1e-11
+      night            0.513 (0.447-0.588)  p = 7.2e-22
+      wet              1.163 (1.054-1.282)  p = 0.0025
+      log_volume       1.311 (1.232-1.396)  p = 1.7e-17   per doubling 1.207
+      vol_missing      2.262 (1.518-3.369)  p = 6e-05
+  zero-volume rows: 1, of which at night 1
+
+==============================================================================
+FINISHED    [8.2 min]
+==============================================================================
+  sections with a problem: none

@@ -1,0 +1,63 @@
+======================================================================
+STEP 8c — EXPOSURE ATTACHMENT AND RE-TEST
+======================================================================
+analysis table rows : 21,115
+SCATS sites matched : 1,221
+hourly volume rows  : 71,252,472  (from 7 year files)
+
+1. JOINING VOLUME ON LOCAL DATE AND HOUR
+    date strings with a time component : 57,955,200 of 71,252,472
+    (the source mixes two date formats; both are handled)
+    duplicate site-date-hour rows in volume: 27,936
+      affecting 1 date(s): 2018-12-04
+      The same day appears in more than one source file. These are
+      repeated copies of one measurement, so the first is kept rather
+      than summing, which would double that day's volume.
+    rows before 21,115 -> after 21,115  (OK)
+
+2. EXPOSURE COVERAGE
+    rows with a matched SCATS site :  21,115  (100.0%)
+    rows with volume for that hour :  20,307  ( 96.2%)
+      cases     volume present:  95.2%
+      controls  volume present:  96.4%
+
+    coverage categories:
+      Observed                      20,307  ( 96.2%)
+      Site matched, hour missing       808  (  3.8%)
+
+3. DERIVING EXPOSURE FEATURES
+    volume_typical      : median volume for this site at this hour of week
+    volume_rel_typical  : observed volume relative to that typical value
+    volume_rel_site     : observed volume relative to the site's own median
+
+4. THE EXPOSURE CONFOUND, QUANTIFIED
+    comparing 4,019 cases against 16,288 controls with observed volume
+      mean hourly volume  — cases     2119   controls     1755   ratio 1.21x
+      median              — cases     1807   controls     1422
+
+    This is the confound stated numerically: crashes occur when vehicles
+    are present, and uniformly sampled controls include many hours when
+    they are not.
+
+5. WEATHER SIGNAL WITHIN VOLUME STRATA
+    Cases and controls are grouped into volume quintiles computed across
+    all rows, so that within a quintile both are exposed to comparable
+    traffic. Weather is then compared inside each stratum.
+
+    quintile    cases  controls   wet(case)  wet(ctrl)   ratio
+    Q1 lowest      300     3,762       12.7%      12.4%    1.02x
+    Q2             784     3,279       16.3%      13.7%    1.19x
+    Q3           1,036     3,031       16.0%      14.0%    1.14x
+    Q4             966     3,087       16.3%      15.3%    1.06x
+    Q5 highest     933     3,129       15.6%      13.1%    1.19x
+
+    unstratified: wet cases 15.8% vs controls 13.6%  (1.16x)
+
+    If the within-quintile ratios exceed the unstratified ratio, the weather
+    effect was being masked by exposure and becomes visible once traffic
+    volume is held comparable.
+
+Figure saved: exposure_effect.png
+Saved: analysis_table_with_volume.parquet  (21,115 rows, 56 columns)
+
+O1 and O2 are now complete with exposure attached.

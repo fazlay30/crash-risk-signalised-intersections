@@ -1,0 +1,71 @@
+======================================================================
+STEP 3 — CRASH DATA PREPARATION
+======================================================================
+Study area : 144.8..145.2 E, -37.92..-37.72 N
+Period     : 2018-01-01 to 2025-12-31
+
+1. LOADING RAW TABLES
+    accident  200,754 rows | node  405,918 | person  467,730 | vehicle  365,470
+
+2. DE-DUPLICATING THE NODE TABLE  (Section 7.2.1)
+    node rows per unique accident: 2.03
+    accidents whose duplicate rows disagree on coordinates: 0
+    after de-duplication: 200,267 rows
+
+3. JOINING ACCIDENT TO NODE  (row-count integrity check)
+    accident + node                         200,754 ->  200,754  (+0)  OK
+    crashes with no coordinates: 487 (0.24%) — excluded
+
+4. PARSING DATE AND TIME
+    parse failures: 0
+    ambiguous times at a daylight-saving transition: 20 — excluded
+    range: 2012-01-01 00:45:00+11:00  ->  2025-12-31 22:12:00+11:00
+
+5. DECODING SEVERITY
+    1 Fatal               3,352
+    2 Serious injury     72,041
+    3 Other injury      124,850
+    4 Non-injury              4
+    dropped non-injury records: 4
+
+6. DECODING SPEED_ZONE SENTINELS  (Section 7.2.2)
+    sentinel 777:     390 records
+    sentinel 888:   1,336 records
+    sentinel 999:  13,192 records
+    set to Unknown: 14,918 (7.4%)
+
+7. AGGREGATING PERSON AND VEHICLE  (Section 7.2.3)
+    person rows per crash : 2.33
+    vehicle rows per crash: 1.82
+    after person + vehicle aggregates       200,243 ->  200,243  (+0)  OK
+
+8. FLAGGING SIGNAL-CONTROLLED CRASHES
+    signal-controlled: 35,000 of 200,243
+    at an intersection (NODE_TYPE=I): 83,605
+
+9. FILTERING TO STUDY AREA AND PERIOD
+    within bounding box      :   63,829  (from 200,243)
+    within study period      :   34,870
+    after excluding COVID    :   28,069  (removed 6,801)
+
+10. FINAL STUDY SET
+    all crashes                      :  28,069
+    at intersections                 :  12,395
+    signal-controlled                :   6,800
+    signal-controlled + intersection :   4,753
+
+    by severity:
+      Fatal               234
+      Serious injury    9,102
+      Other injury     18,733
+
+    by year:
+      2018   4,200
+      2019   4,699
+      2020     853
+      2022   4,629
+      2023   4,763
+      2024   4,720
+      2025   4,205
+
+Saved: crashes_study_area.parquet  (28,069 rows, 40 columns)

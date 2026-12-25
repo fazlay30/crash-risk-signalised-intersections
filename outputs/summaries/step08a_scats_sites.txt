@@ -1,0 +1,63 @@
+======================================================================
+STEP 8a — SCATS SITE REGISTER
+======================================================================
+1. DOWNLOADING VICROADS TRAFFIC LIGHTS LAYER
+    downloaded 2,338,743 bytes
+    sites statewide: 4,852
+
+2. SITE TYPES  (this is what OpenStreetMap could not distinguish)
+    INT           2,953  <-- signalised road intersections
+    POS           1,249  <-- pedestrian-operated signals, mid-block
+    OH LANE         286
+    FLASH PX        222
+    RAMP MTR         82
+    RBT MTR          23
+    FIRE SIG         17
+    FIRE W/W         16
+    BUS SIG           2
+    AMBU SIG          2
+
+3. RESTRICTING TO THE STUDY AREA
+    all signal sites in bounding box : 2,347
+    of type INT (intersections)      : 1,330
+    of type POS (pedestrian)         : 712
+
+4. MATCHING SCATS SITES TO OSM INTERSECTIONS
+    distance from SCATS site to nearest OSM intersection:
+      50th percentile :    4.9 m
+      75th percentile :   13.9 m
+      90th percentile :   25.6 m
+      95th percentile :   40.6 m
+      99th percentile :   98.8 m
+
+    threshold sweep:
+        10 m     856 matched  ( 64.4%)
+        20 m   1,132 matched  ( 85.1%)
+        30 m   1,226 matched  ( 92.2%)  <-- configured
+        40 m   1,262 matched  ( 94.9%)
+        50 m   1,278 matched  ( 96.1%)
+        75 m   1,305 matched  ( 98.1%)
+       100 m   1,317 matched  ( 99.0%)
+
+    matched at 30 m: 1,226 of 1,330
+    OSM intersections claimed by more than one SCATS site: 10
+      These are resolved by keeping the closest site per intersection.
+      after resolution: 1,221
+
+5. VALIDATING THE OSM SIGNAL FLAG AGAINST THE REGISTER
+    OSM says signalised junction : 1,903
+    register says INT site       : 1,221
+    both agree                   : 1,143
+    register sites OSM missed    : 78
+    OSM flags register lacks     : 760
+      The latter are most likely pedestrian-operated signals, which
+      OpenStreetMap tags identically to intersection signals.
+
+Saved: scats_sites.parquet  (1,221 sites with an intersection match)
+
+    sample:
+        4675  ST GEORGES/HUTTON                      -> INT022800 ( 0.1 m)
+        4607  QUEEN/LITTLE BOURKE                    -> INT000212 ( 0.1 m)
+        3440  JASPER/MCKINNON                        -> INT022848 ( 0.1 m)
+        4847  HOTHAM/ALMA                            -> INT010670 ( 0.1 m)
+        4275  GLENFERRIE/CALLANTINA                  -> INT003065 ( 0.1 m)

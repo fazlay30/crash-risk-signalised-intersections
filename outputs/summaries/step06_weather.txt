@@ -1,0 +1,81 @@
+======================================================================
+STEP 6 — WEATHER
+======================================================================
+cases                        : 4,223
+intersections needing weather: 1,014
+
+1. GROUPING INTERSECTIONS INTO ERA5 GRID CELLS
+    distinct 0.1 degree cells: 14
+      (-37.90, 144.80)      1 intersections
+      (-37.90, 144.90)      1 intersections
+      (-37.90, 145.00)    102 intersections
+      (-37.90, 145.10)     81 intersections
+      (-37.90, 145.20)     26 intersections
+      (-37.80, 144.80)     46 intersections
+      (-37.80, 144.90)    169 intersections
+      (-37.80, 145.00)    347 intersections
+      (-37.80, 145.10)    100 intersections
+      (-37.80, 145.20)     35 intersections
+      (-37.70, 144.80)     12 intersections
+      (-37.70, 144.90)     28 intersections
+      (-37.70, 145.00)     53 intersections
+      (-37.70, 145.10)     13 intersections
+
+    Verification showed the archive resolves nearby points to the same
+    underlying grid cell, so this is a small number of requests, not
+    one per intersection.
+
+2. FETCHING HOURLY WEATHER IN UTC, 2018 to 2025
+    (cached to disk; re-running is free)
+    cell (-37.90, 144.80) done
+    cell (-37.90, 144.90) done
+    cell (-37.90, 145.00) done
+    cell (-37.90, 145.10) done
+    cell (-37.90, 145.20) done
+    cell (-37.80, 144.80) done
+    cell (-37.80, 144.90) done
+    cell (-37.80, 145.00) done
+    cell (-37.80, 145.10) done
+    cell (-37.80, 145.20) done
+    cell (-37.70, 144.80) done
+    cell (-37.70, 144.90) done
+    cell (-37.70, 145.00) done
+    cell (-37.70, 145.10) done
+    hourly rows retrieved: 981,792
+
+3. COMPLETENESS CHECK
+    temperature_2m         missing  0.00%
+    precipitation          missing  0.00%
+    relative_humidity_2m   missing  0.00%
+    wind_speed_10m         missing  0.00%
+    wind_gusts_10m         missing  0.00%
+    cloud_cover            missing  0.00%
+    weather_code           missing  0.00%
+    is_day                 missing  0.00%
+
+4. DERIVING FEATURES
+    lagged precipitation over 1, 3 and 6 hours
+    heavy rain (>=2.5 mm/h) and strong wind (gusts >=40 km/h) flags
+    road surface state from precipitation and 3-hour lag
+    atmospheric condition from WMO weather code
+    light condition from solar elevation
+
+    derived distributions:
+      road_surface_derived:
+        Dry             847,115  (86.3%)
+        Wet             102,466  (10.4%)
+        Damp             32,211  ( 3.3%)
+      atmospheric_derived:
+        Cloudy          566,389  (57.7%)
+        Clear           252,979  (25.8%)
+        Drizzle         143,095  (14.6%)
+        Rain             19,253  ( 2.0%)
+        Snow                 76  ( 0.0%)
+      light_condition_derived:
+        Day             493,448  (50.3%)
+        Night           400,812  (40.8%)
+        Twilight         46,076  ( 4.7%)
+        Dusk/Dawn        41,456  ( 4.2%)
+
+Saved: weather_hourly.parquet  (981,792 rows)
+Saved: intersection_cells  (maps each intersection to its grid cell)

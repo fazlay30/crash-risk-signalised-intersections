@@ -1,0 +1,9 @@
+CRASH DATA DOWNLOAD
+==============================================================
+  [ok  ] accident.csv             34,445,026 bytes
+  [ok  ] node.csv                 51,319,968 bytes
+  [ok  ] person.csv               28,803,789 bytes
+  [ok  ] vehicle.csv              46,632,440 bytes
+  [ok  ] road_surface_cond.csv    4,455,796 bytes
+  [ok  ] atmospheric_cond.csv     5,004,152 bytes
+  [ok  ] accident_location.csv    12,554,034 bytes

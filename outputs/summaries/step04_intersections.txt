@@ -1,0 +1,52 @@
+======================================================================
+STEP 4 — INTERSECTION REFERENCE TABLE
+======================================================================
+Bounding box: 144.8..145.2 E, -37.92..-37.72 N
+
+1. DOWNLOADING ROAD NETWORK FROM OPENSTREETMAP
+    (first run may take several minutes)
+    raw graph: 63,122 nodes, 142,285 edges
+    signal nodes surviving graph simplification: 341
+    querying raw traffic_signals features (unsimplified) ...
+    raw traffic_signals nodes in the study area: 5,831
+
+2. TAG COVERAGE  (Section 7.5 — previously unverified)
+    maxspeed   present on  52.8% of edges
+    lanes      present on  29.7% of edges
+    highway    present on 100.0% of edges
+    name       present on  91.5% of edges
+
+3. CONSOLIDATING CLOSELY SPACED NODES
+    projected to EPSG:7855
+    tolerance  10 m -> 36,450 nodes
+    tolerance  15 m -> 31,471 nodes  <-- configured
+    tolerance  20 m -> 28,256 nodes
+    tolerance  25 m -> 25,589 nodes
+
+4. BUILDING THE REFERENCE TABLE
+    node id column: osmid
+    signal match radius: 30 m
+    consolidated intersections : 31,471
+    junctions with 3+ arms     : 23,607
+    signalised (OSM tag)       : 2,149
+    approach-count range       : 1 to 9
+    junction form distribution:
+      T-junction           17,111
+      Through/curve         6,892
+      Crossroads            5,537
+      Dead end                972
+      Multiple (5+ arms)      959
+
+    SIGNAL COVERAGE CHECK
+      study area          : 781 km2
+      OSM signal density  : 2.75 signalised intersections per km2
+      Victoria operates over 4,000 SCATS signal sites statewide. A density
+      below roughly 1 per km2 in metropolitan Melbourne indicates incomplete
+      OpenStreetMap tagging rather than an absence of signals. SCATS site
+      locations are the authoritative register (Section 7.6).
+
+5. ATTACHING ROAD ATTRIBUTES TO EACH INTERSECTION
+    speed_limit known :  68.7% of intersections
+    lane_count known  :  43.3%
+
+Saved: intersections.parquet  (31,471 intersections)

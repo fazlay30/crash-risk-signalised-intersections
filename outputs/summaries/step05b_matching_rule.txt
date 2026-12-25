@@ -1,0 +1,78 @@
+======================================================================
+STEP 5b — CHOOSING THE MATCHING RULE EMPIRICALLY
+======================================================================
+crashes: 28,069   intersections: 31,471
+ground truth: 12,395 crashes flagged NODE_TYPE=I, 6,800 flagged signal-controlled
+
+CANDIDATE INTERSECTION SETS
+    A  all nodes                31,471 intersections
+    B  3+ arms                  23,607 intersections
+    C  3+ arms & signalised      1,903 intersections
+    D  signalised (any arms)     2,149 intersections
+
+AGREEMENT WITH NODE_TYPE=I, BY SET AND THRESHOLD
+  'precision' = of crashes matched, share the crash file calls intersection
+  'recall'    = of true intersection crashes, share that got matched
+  F1          = harmonic mean of the two
+
+  A  all nodes
+    thresh   matched   precision   recall      F1
+       10 m    11,323      80.2%     73.3%    76.6%
+       15 m    14,306      74.5%     85.9%    79.8%
+       20 m    16,487      69.3%     92.1%    79.1%
+       25 m    18,142      64.8%     94.8%    76.9%
+       30 m    19,427      61.4%     96.2%    75.0%
+       40 m    21,467      56.5%     97.8%    71.6%
+       50 m    23,066      53.0%     98.5%    68.9%
+       75 m    25,277      48.7%     99.3%    65.4%
+      100 m    26,391      46.8%     99.6%    63.7%
+
+  B  3+ arms
+    thresh   matched   precision   recall      F1
+       10 m    10,860      81.8%     71.7%    76.4%
+       15 m    13,634      76.3%     84.0%    80.0%
+       20 m    15,628      71.4%     90.1%    79.7%
+       25 m    17,118      67.1%     92.7%    77.8%
+       30 m    18,296      63.7%     94.0%    75.9%
+       40 m    20,232      58.7%     95.7%    72.7%
+       50 m    21,826      54.8%     96.5%    69.9%
+       75 m    24,209      50.1%     97.8%    66.2%
+      100 m    25,563      47.8%     98.6%    64.4%
+
+  C  3+ arms & signalised
+    thresh   matched   precision   recall      F1
+       10 m     4,805      81.7%     31.7%    45.6%
+       15 m     6,140      77.8%     38.5%    51.5%
+       20 m     7,106      74.2%     42.5%    54.1%
+       25 m     7,771      70.5%     44.2%    54.3%
+       30 m     8,290      67.6%     45.2%    54.2%
+       40 m     9,126      63.3%     46.6%    53.7%
+       50 m     9,830      59.8%     47.5%    52.9%
+       75 m    11,524      54.0%     50.2%    52.1%
+      100 m    13,107      51.1%     54.1%    52.6%
+
+  D  signalised (any arms)
+    thresh   matched   precision   recall      F1
+       10 m     4,875      80.7%     31.7%    45.6%
+       15 m     6,243      76.7%     38.6%    51.4%
+       20 m     7,239      73.0%     42.7%    53.9%
+       25 m     7,934      69.3%     44.3%    54.1%
+       30 m     8,465      66.5%     45.4%    53.9%
+       40 m     9,314      62.2%     46.8%    53.4%
+       50 m    10,039      59.0%     47.8%    52.8%
+       75 m    11,791      53.4%     50.8%    52.0%
+      100 m    13,412      50.7%     54.8%    52.7%
+
+======================================================================
+BEST BY F1: B  3+ arms at 15 m
+    matched 13,634 crashes | precision 76.3% | recall 84.0% | F1 80.0%
+======================================================================
+
+SIGNAL VALIDATION FOR B  3+ arms AT 15 m
+    crash file says signal-controlled : 4,833
+    OSM says matched node signalised  : 6,140
+    both agree                        : 4,621
+    recall (OSM finds real signals)   :  95.6%
+    precision                         :  75.3%
+
+Figure saved: matching_rule_selection.png

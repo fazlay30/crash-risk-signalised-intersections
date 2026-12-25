@@ -1,0 +1,47 @@
+======================================================================
+STEP 5 — MATCHING CRASHES TO INTERSECTIONS
+======================================================================
+crashes     : 28,069
+intersections: 31,471  (signalised: 2,149)
+
+1. PROJECTING TO METRES  (EPSG:7855)
+    done — distances below are in metres, not degrees
+
+2. NEAREST-NEIGHBOUR MATCH
+    median distance :    14.5 m
+    mean distance   :    29.5 m
+    50th percentile :    14.5 m
+    75th percentile :    37.9 m
+    90th percentile :    74.8 m
+    95th percentile :   107.9 m
+    99th percentile :   205.8 m
+
+3. THRESHOLD SWEEP  (choose empirically, do not assume)
+    threshold   crashes kept    % kept
+        10 m        11,323     40.3%
+        20 m        16,487     58.7%
+        25 m        18,142     64.6%
+        30 m        19,427     69.2%
+        40 m        21,467     76.5%
+        50 m        23,066     82.2%  <-- configured
+        75 m        25,277     90.1%
+       100 m        26,391     94.0%
+       150 m        27,465     97.8%
+
+4. MATCH-DISTANCE HISTOGRAM
+    saved: match_distance_histogram.png
+
+5. VALIDATION AGAINST THE CRASH DATA'S OWN CLASSIFICATION
+    (Section 7.5 — this is the check the verification exercise made possible)
+    crashes within threshold: 23,066
+    of those, share the crash file flags as NODE_TYPE=I :  53.0%
+    crash file says signal-controlled : 6,567
+    OSM says matched node signalised  : 9,509
+    both agree                        : 6,079
+    agreement rate                    :  92.6%
+
+6. RESULT
+    matched and kept : 23,066
+    beyond threshold : 5,003 (17.8%) — logged, not discarded
+    at signalised intersections: 9,509
+    saved: crashes_matched.parquet
