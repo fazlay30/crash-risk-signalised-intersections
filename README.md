@@ -61,7 +61,7 @@ The derived analysis table is in `dataset/`. The raw data are not copied here. T
 |---|---|---|
 | [Victoria road crash data](https://discover.data.vic.gov.au/dataset/victoria-road-crash-data) | Department of Transport and Planning, Victoria | CC BY 4.0 |
 | [Traffic signal volume data (SCATS)](https://opendata.transport.vic.gov.au/dataset/traffic-signal-volume-data) | Department of Transport and Planning, Victoria | CC BY 4.0 |
-| [Traffic lights register](https://vicroadsopendata-vicroadsmaps.opendata.arcgis.com/datasets/vicroadsmaps::traffic-lights) | Department of Transport and Planning, Victoria | See the publisher's page |
+| [Traffic lights register](https://vicroadsopendata-vicroadsmaps.opendata.arcgis.com/datasets/vicroadsmaps::traffic-lights) | Department of Transport and Planning, Victoria | CC BY 4.0 |
 | [Historical weather](https://open-meteo.com/en/docs/historical-weather-api) | Open-Meteo.com, based on the ECMWF IFS | CC BY 4.0 |
 | Road network | © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) | ODbL |
 
